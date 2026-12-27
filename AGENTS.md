@@ -17,7 +17,7 @@
 
 ## Android 托管 APK 约束
 
-- 特权进程由 zygote 通过 `am instrument --no-restart -w` 启动并采用 shell 权限，禁止回退到依附 adbd cgroup 的 `app_process`。
+- 托管端固定 `minSdk 31`（Android 12+、`arm64-v8a`），特权进程由 zygote 通过 `am instrument --no-restart -w` 启动并通过 `UiAutomation.adoptShellPermissionIdentity()` 采用 `com.android.shell` 权限，禁止回退到依附 adbd cgroup 的 `app_process`，且 `host` 的 `AndroidManifest.xml` 严禁声明短信/通话/录音等运行时危险权限或将 `targetSdk` 降至 `23` 以下（避免现代国产 ROM 云端权限同步回滚 `pm grant` 时按 UID 强杀 `:privileged` 进程，以及 Android 14+ 拦截低 `targetSdk` 安装）。
 - 精确通话信令必须通过 `ShellPlatform` 动态解析当前 ROM 的 `TelephonyRegistry` 事务号；未确认精确前台 `active` 前禁止解除上行 TX 静音门控。
 - `AudioPolicyRoute` 必须同时兼容 Android 12（`- Output N dump:` / `0x10000`）与 Android 13+（`Port ID: ...; I/O handle: N;` / `0x80000000 AUDIO_OUTPUT_FLAG_INCALL_MUSIC`），且 `findModern()` 必须兼容 `I/O handle` 与 `Latency` 之间的厂商扩展分号字段（如 Sony Android 14 `IOProfile name:incall_music_uplink;`）；服务端音频诊断校验 `outputFlags` 时必须同时接受无符号 32 位与 Java 有符号 32 位补码（如 `-2147483648` 对应 `0x80000000`）。当 `CallAudio` 等待 3 秒仍未验证到 `INCALL_MUSIC` 注入通道时，必须降级为**只停上行（静音并释放 `AudioTrack`，严禁向未验证路由写入音频）、保留 `VOICE_DOWNLINK` 下行采集**，不得直接断开整条通话媒体会话。
 - **短信双通道采集与广播注册**：特权进程须以最高优先级同时监听 `SMS_RECEIVED` 与 ColorOS `android.provider.OppoSpeechAssist.SMS_RECEIVED` 直接解析拼合多段 PDU（按 `EXTRA_SUBSCRIPTION_INDEX -> subscription -> slot` 精确映射 `subscriptionId`），并与 `content://sms`（增量 + 最新倒序窗口回看 + 最大 `_id` 回退修正）双通道配合，应对删信复用 `_id` 与国产 ROM `content://sms` 隐藏验证码短信；Android 13+ 通过 `registerReceiverWithFeature` 注册含非系统保护 Action 的广播时必须携带 `Context.RECEIVER_EXPORTED`。

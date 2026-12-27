@@ -143,7 +143,7 @@ adb shell content call --uri content://app.phonelink.host.bridge --method deacti
 
 ### 3. 安装主力机保活客户端 APK
 
-面向各类 Android 主力机（自动适配小米、华为、荣耀、OPPO/一加/realme、vivo/iQOO、三星、魅族及原生 Android）：
+面向 Android 8.0+（API 26+）主力机（自动适配小米、华为、荣耀、OPPO/一加/realme、vivo/iQOO、三星、魅族及原生 Android）：
 
 - 直接从 [GitHub Releases](https://github.com/shellus/phonelink/releases/latest) 下载 `phonelink-client-v*.apk` 安装；
 - 或用浏览器登录已部署的网页控制台，进入底部「设置 → 下载 Android 保活客户端」直接下载（GHCR 镜像已内置对应版本 APK，后续可在「设置 → 检查更新」一键覆盖升级）。
@@ -165,6 +165,7 @@ adb shell content call --uri content://app.phonelink.host.bridge --method deacti
 
 | 能力 | 使用条件 |
 | --- | --- |
+| 系统与架构要求 | **插卡备用机托管端**（`phonelink-host`）：Android 12+（API 31+）、`arm64-v8a`，免 Root（通过 ADB 有线激活 shell 特权进程，不支持 Android 11 及更早系统）；**主力机客户端**（`phonelink-client`）：Android 8.0+（API 26+）。 |
 | 双向通话 | 依赖系统电话信令与通话音频路由，不同厂商、ROM 与版本可能有差异，建议先在自己的设备上测试双向人声。 |
 | 收发短信 | 需要运营商开通对应业务。系统读不到本机号码时，可在「设置」页手动绑定。 |
 | 远程切换 eSIM | 通过 SIM 卡 STK 菜单切换，已在 Redmi K40（HyperOS / Android 13）+ BeeSIM V1.3.6 上实测往返切换；需托管机已解锁且菜单匹配，切卡时可能短暂断网。 |
