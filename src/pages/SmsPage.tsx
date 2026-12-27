@@ -19,6 +19,7 @@ import { useClient } from '../lib/client';
 import { copyText, extractVerificationCode, formatRelativeTime, phoneNumbersMatch } from '../lib/format';
 import type { NumberProfile, SmsMessage, SmsSendStatus, SwitchProfileResult } from '../lib/types';
 import { ProfilePicker } from '../components/ProfilePicker';
+import { HostChipStrip } from '../components/HostChipStrip';
 
 const QUERY_STORAGE_KEY = 'phonelink:sms-query:v2';
 
@@ -52,7 +53,7 @@ interface SmsThreadItem {
 
 export function SmsPage() {
   const navigate = useNavigate();
-  const { wsStatus, activeHost, activeHostId, apiFetch, requestHost, onSmsEvent } = useClient();
+  const { wsStatus, hosts, activeHost, activeHostId, setActiveHostId, apiFetch, requestHost, onSmsEvent } = useClient();
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
@@ -348,8 +349,19 @@ export function SmsPage() {
     updateQuery(next => next.set('compose', '1'));
   };
 
+  const syncSavedFilter = useCallback((nextQ: string, nextProfile: string) => {
+    try {
+      const p = new URLSearchParams();
+      if (nextQ) p.set('q', nextQ);
+      if (nextProfile) p.set('profile', nextProfile);
+      if (p.toString()) localStorage.setItem(QUERY_STORAGE_KEY, p.toString());
+      else localStorage.removeItem(QUERY_STORAGE_KEY);
+    } catch {}
+  }, []);
+
   const applySearch = () => {
     const clean = draftQ.trim();
+    syncSavedFilter(clean, appliedProfile);
     updateQuery(next => {
       if (clean) next.set('q', clean);
       else next.delete('q');
@@ -357,10 +369,35 @@ export function SmsPage() {
   };
 
   const applyProfileFilter = (profileId: string) => {
+    syncSavedFilter(appliedQ, profileId);
     updateQuery(next => {
       if (profileId) next.set('profile', profileId);
       else next.delete('profile');
     });
+  };
+
+  // Automatically clear ?profile= when it does not belong to the active host
+  useEffect(() => {
+    if (!activeHost || !appliedProfile) return;
+    if (!profiles.some(p => p.id === appliedProfile)) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('profile');
+      setSearchParams(next, { replace: true });
+      syncSavedFilter(appliedQ, '');
+    }
+  }, [activeHost, appliedProfile, appliedQ, profiles, searchParams, setSearchParams, syncSavedFilter]);
+
+  const handleSelectHost = (nextHostId: string) => {
+    if (nextHostId === activeHostId) return;
+    setActiveHostId(nextHostId);
+    if (appliedProfile) {
+      const nextHost = hosts.find(h => h.id === nextHostId);
+      const nextProfiles = nextHost?.profiles ?? [];
+      if (!nextProfiles.some(p => p.id === appliedProfile)) {
+        updateQuery(next => next.delete('profile'), true);
+        syncSavedFilter(appliedQ, '');
+      }
+    }
   };
 
   const clearFilters = () => {
@@ -807,6 +844,8 @@ export function SmsPage() {
           </button>
         </div>
       </header>
+
+      <HostChipStrip hosts={hosts} activeHostId={activeHostId} onSelect={handleSelectHost} />
 
       {searchOpen && (
         <form
