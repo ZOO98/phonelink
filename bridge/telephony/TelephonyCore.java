@@ -851,7 +851,7 @@ public final class TelephonyCore {
         if (op.equals("media_prepare") || op.equals("media_start")) {
             Wire.fields(args, "mode");
             String mode = args.optString("mode", "human");
-            if (!mode.equals("human") && !mode.equals("gpt")) throw new IllegalArgumentException("Invalid media mode");
+            if (!mode.equals("human")) throw new IllegalArgumentException("Invalid media mode");
             return args;
         }
         if (!Arrays.asList("status", "answer", "hangup", "media_stop").contains(op)) throw new IllegalArgumentException("Unknown operation");
