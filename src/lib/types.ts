@@ -141,8 +141,11 @@ export interface HostState {
   webrtc?: HostWebRtcState;
 }
 
+export type SmsSendStatus = 'sending' | 'sent' | 'delivered' | 'failed' | '';
+
 export interface SmsMessage {
   id: number;
+  deviceSmsId?: number | null;
   number: string;
   body: string;
   date: number;
@@ -152,6 +155,12 @@ export interface SmsMessage {
   localIccid?: string;
   localLabel?: string;
   localProfileId?: string;
+  sendStatus?: SmsSendStatus;
+  sendError?: string;
+  commandId?: string;
+  partsTotal?: number;
+  partsSent?: number;
+  partsDelivered?: number;
 }
 
 export interface SmsReceipt {
@@ -161,6 +170,7 @@ export interface SmsReceipt {
   resultCode: number;
   phase: 'sent' | 'delivered';
   deliveryStatus?: number;
+  error?: string;
 }
 
 export interface CallRecord {
@@ -267,7 +277,14 @@ export interface CommandResult {
   id: string;
   hostId: string;
   ok: boolean;
-  data?: { messages?: SmsMessage[]; nextId?: number; accepted?: boolean; parts?: number; subscriptionId?: number };
+  data?: {
+    messages?: SmsMessage[];
+    nextId?: number;
+    accepted?: boolean;
+    parts?: number;
+    subscriptionId?: number;
+    message?: SmsMessage;
+  };
   error?: string;
 }
 
