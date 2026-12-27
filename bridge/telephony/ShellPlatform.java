@@ -1,5 +1,7 @@
+import android.app.ActivityManager;
 import android.app.Instrumentation;
 import android.app.KeyguardManager;
+import android.app.UiAutomation;
 import android.content.*;
 import android.database.Cursor;
 import android.net.Uri;
@@ -9,6 +11,7 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.telephony.ims.ImsManager;
 import android.telephony.ims.ImsMmTelManager;
+import android.view.accessibility.AccessibilityNodeInfo;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -16,6 +19,12 @@ import java.util.function.Consumer;
 
 /** Android 12/13+ shell adapter. No commands or subprocesses are used for business data. */
 final class ShellPlatform {
+    /**
+     * Process-wide mutex for switching Instrumentation UiAutomation flags between baseline
+     * (FLAG_DONT_USE_ACCESSIBILITY) and interactive accessibility mode (0).
+     * Shared by StkProfileSwitcher and SmsConfirmGuard to prevent concurrent UiAutomation clobbering.
+     */
+    static final Object UI_AUTOMATION_LOCK = new Object();
     static Context instrumentedContext;
     static Instrumentation instrumentation;
     final String callingPackage;
@@ -334,6 +343,99 @@ final class ShellPlatform {
             return pm != null && pm.isInteractive();
         } catch (Throwable ignored) {
             return true;
+        }
+    }
+
+    /** Query the top-most Activity via IActivityTaskManager / ActivityManager using shell permissions. */
+    @SuppressWarnings({"unchecked", "deprecation"})
+    ComponentName getTopActivity() {
+        try {
+            Object atm = getBinderService("activity_task", "android.app.IActivityTaskManager$Stub");
+            if (atm != null) {
+                List<ActivityManager.RunningTaskInfo> tasks = invokeGetTasks(atm, 2);
+                ComponentName top = firstTopActivity(tasks);
+                if (top != null) return top;
+            }
+        } catch (Throwable ignored) {}
+        try {
+            ActivityManager am = context.getSystemService(ActivityManager.class);
+            if (am != null) {
+                ComponentName top = firstTopActivity(am.getRunningTasks(2));
+                if (top != null) return top;
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<ActivityManager.RunningTaskInfo> invokeGetTasks(Object atm, int maxNum) throws Exception {
+        for (Method m : atm.getClass().getMethods()) {
+            if (!m.getName().equals("getTasks")) continue;
+            Class<?>[] p = m.getParameterTypes();
+            if (p.length == 1 && p[0] == int.class) {
+                return (List<ActivityManager.RunningTaskInfo>) m.invoke(atm, maxNum);
+            }
+            if (p.length == 3 && p[0] == int.class && p[1] == boolean.class && p[2] == boolean.class) {
+                return (List<ActivityManager.RunningTaskInfo>) m.invoke(atm, maxNum, false, false);
+            }
+            if (p.length == 4 && p[0] == int.class && p[1] == boolean.class && p[2] == boolean.class && p[3] == int.class) {
+                return (List<ActivityManager.RunningTaskInfo>) m.invoke(atm, maxNum, false, false, 0);
+            }
+        }
+        return null;
+    }
+
+    private static ComponentName firstTopActivity(List<ActivityManager.RunningTaskInfo> tasks) {
+        if (tasks == null) return null;
+        for (ActivityManager.RunningTaskInfo info : tasks) {
+            if (info != null && info.topActivity != null) return info.topActivity;
+        }
+        return null;
+    }
+
+    static void runShellCommand(UiAutomation uia, String cmd) {
+        if (uia == null) return;
+        try (android.os.ParcelFileDescriptor pfd = uia.executeShellCommand(cmd)) {
+            if (pfd != null) {
+                try (java.io.FileInputStream in = new java.io.FileInputStream(pfd.getFileDescriptor())) {
+                    byte[] buf = new byte[256];
+                    while (in.read(buf) > 0) {
+                        // drain
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    /** Wake screen and dismiss unsecured swipe keyguard when the device is not PIN/password locked. */
+    static void wakeAndDismissKeyguard(UiAutomation uia, ShellPlatform platform, boolean wasInteractive) throws InterruptedException {
+        if (!wasInteractive || platform.isKeyguardShowing()) {
+            runShellCommand(uia, "input keyevent KEYCODE_WAKEUP");
+            Thread.sleep(500);
+            runShellCommand(uia, "wm dismiss-keyguard");
+            Thread.sleep(600);
+        }
+    }
+
+    static void sleepScreen(UiAutomation uia) throws InterruptedException {
+        if (uia == null) return;
+        Thread.sleep(300);
+        runShellCommand(uia, "input keyevent KEYCODE_SLEEP");
+    }
+
+    static void collectSubtreeText(AccessibilityNodeInfo node, StringBuilder out) {
+        if (node == null) return;
+        if (node.getText() != null) out.append(' ').append(node.getText());
+        if (node.getContentDescription() != null) out.append(' ').append(node.getContentDescription());
+        int count = node.getChildCount();
+        for (int i = 0; i < count; i++) {
+            AccessibilityNodeInfo child = node.getChild(i);
+            if (child == null) continue;
+            try {
+                collectSubtreeText(child, out);
+            } finally {
+                child.recycle();
+            }
         }
     }
 

@@ -56,6 +56,7 @@ public final class TelephonyCore {
     long lastSmsDate;
     final LinkedHashSet<String> seenSmsFingerprints = new LinkedHashSet<>();
     final LinkedHashMap<String, Long> recentBroadcasts = new LinkedHashMap<>();
+    final ConcurrentHashMap<String, SmsConfirmGuard.Tracker> pendingSmsSends = new ConcurrentHashMap<>();
     final String epoch = UUID.randomUUID().toString();
     final String sentAction = "phone.telephony.SENT." + UUID.randomUUID();
     final String deliveredAction = "phone.telephony.DELIVERED." + UUID.randomUUID();
@@ -865,13 +866,18 @@ public final class TelephonyCore {
 
     PendingIntent receipt(String action, String id, int part, int parts) throws Exception {
         return platform.receipt((intent, result) -> {
+            boolean isSent = action.equals(sentAction);
+            if (isSent) {
+                SmsConfirmGuard.Tracker tracker = pendingSmsSends.get(id);
+                if (tracker != null) tracker.markPartSent(part, result);
+            }
             int deliveryStatus = -1;
             if (intent != null && intent.hasExtra("pdu")) try {
                 SmsMessage report = SmsMessage.createFromPdu(intent.getByteArrayExtra("pdu"), intent.getStringExtra("format"));
                 if (report != null) deliveryStatus = report.getStatus();
             } catch (Exception ignored) {}
             emit("sms_status", json("id", id, "part", part, "parts", parts, "resultCode", result,
-                "deliveryStatus", deliveryStatus, "phase", action.equals(sentAction) ? "sent" : "delivered"));
+                "deliveryStatus", deliveryStatus, "phase", isSent ? "sent" : "delivered"));
         });
     }
 
@@ -986,11 +992,29 @@ public final class TelephonyCore {
         markAttempt(id);
         if (op.equals("send")) {
             int subId = requireActiveSubscription(args, true);
+            String number = Wire.number(args);
+            String body = Wire.body(args);
             SmsManager sms = platform.context.getSystemService(SmsManager.class).createForSubscriptionId(subId);
-            ArrayList<String> parts = sms.divideMessage(Wire.body(args));
+            ArrayList<String> parts = sms.divideMessage(body);
+            SmsConfirmGuard.Tracker tracker = new SmsConfirmGuard.Tracker(id, number, body, parts.size());
+            pendingSmsSends.put(id, tracker);
             ArrayList<PendingIntent> sent = new ArrayList<>(), delivered = new ArrayList<>();
             for (int i = 0; i < parts.size(); i++) { sent.add(receipt(sentAction, id, i, parts.size())); delivered.add(receipt(deliveredAction, id, i, parts.size())); }
-            sms.sendMultipartTextMessage(Wire.number(args), null, parts, sent, delivered);
+            try {
+                sms.sendMultipartTextMessage(number, null, parts, sent, delivered);
+            } catch (Throwable error) {
+                pendingSmsSends.remove(id, tracker);
+                throw error;
+            }
+            SmsConfirmGuard.launchAsync(platform, tracker, errorMessage -> emit("sms_status", json(
+                "id", id,
+                "part", 0,
+                "parts", parts.size(),
+                "resultCode", 0,
+                "deliveryStatus", -1,
+                "phase", "sent",
+                "error", errorMessage
+            )), () -> pendingSmsSends.remove(id, tracker));
             return json("accepted", true, "parts", parts.size(), "status", "submitted", "subscriptionId", subId);
         }
         if (op.equals("dial")) {
