@@ -143,12 +143,12 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     private void buildUi() {
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#0B1120"));
+        root.setBackgroundColor(Color.parseColor("#000000"));
         root.setFitsSystemWindows(true);
 
         webView = new WebView(this);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        webView.setBackgroundColor(Color.parseColor("#0B1120"));
+        webView.setBackgroundColor(Color.parseColor("#000000"));
 
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
@@ -320,7 +320,7 @@ public class MainActivity extends Activity {
         public void setTheme(String mode) {
             runOnUiThread(() -> {
                 boolean isLight = "light".equals(mode);
-                int bg = Color.parseColor(isLight ? "#F8FAFC" : "#0B1120");
+                int bg = Color.parseColor(isLight ? "#F2F2F7" : "#000000");
                 if (webView != null) webView.setBackgroundColor(bg);
                 getWindow().setStatusBarColor(bg);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

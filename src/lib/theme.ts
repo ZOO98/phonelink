@@ -16,7 +16,7 @@ export function getInitialTheme(): ThemeMode {
 export function applyTheme(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f2f7');
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {}

@@ -5,6 +5,7 @@ import { useClient } from '../lib/client';
 import { useCellularAudio } from '../lib/audio';
 import { callLabel, type HostCommand, type SwitchProfileResult } from '../lib/types';
 import { ProfilePicker } from '../components/ProfilePicker';
+import { HostChipStrip } from '../components/HostChipStrip';
 
 const DIAL_KEYS: Array<{ k: string; sub: string }> = [
   { k: '1', sub: '' },
@@ -145,30 +146,16 @@ export function Dialer() {
           <h1 className="page-header__title">电话</h1>
         </div>
         <div className="page-header__actions">
-          {hosts.length > 1 ? (
-            <div className="chip-strip">
-              {hosts.map(h => (
-                <button
-                  key={h.id}
-                  type="button"
-                  className={`sim-chip ${h.id === activeHostId ? 'sim-chip--selected' : ''}`}
-                  onClick={() => setActiveHostId(h.id)}
-                >
-                  <span className={`dot ${h.connected ? 'dot--ok' : 'dot--warn'}`} />
-                  {h.name}
-                </button>
-              ))}
-            </div>
-          ) : (
-            activeHost && (
-              <span className={`pill ${online ? 'pill--ok' : 'pill--warn'}`}>
-                <span className={`dot ${online ? 'dot--ok' : 'dot--warn'}`} />
-                {activeHost.name}
-              </span>
-            )
+          {activeHost && (
+            <span className={`pill ${online ? 'pill--ok' : 'pill--warn'}`}>
+              <span className={`dot ${online ? 'dot--ok' : 'dot--warn'}`} />
+              {hosts.length > 1 ? (online ? '线路在线' : '线路离线') : activeHost.name}
+            </span>
           )}
         </div>
       </header>
+
+      <HostChipStrip hosts={hosts} activeHostId={activeHostId} onSelect={setActiveHostId} />
 
       {inCall && (
         <section className="call-stage">
@@ -302,8 +289,9 @@ export function Dialer() {
 
         <div className="dial-cta">
           <button
-            className={`btn dial-cta__btn ${confirmOp === 'dial' ? 'btn--pending' : 'btn--ok'}`}
+            className={`btn dial-cta__btn ${confirmOp === 'dial' ? 'btn--pending dial-cta__btn--confirm' : 'btn--ok'}`}
             disabled={!online || busy || switchingProfile || !numberValid || !canDialProfile || call.state !== 'idle'}
+            aria-label={confirmOp === 'dial' ? `再次点击确认呼叫 ${number.trim()}` : '呼叫'}
             onClick={() =>
               void execute(
                 {
@@ -317,10 +305,8 @@ export function Dialer() {
               )
             }
           >
-            <Phone size={18} />
-            {confirmOp === 'dial'
-              ? `再次点击确认呼叫 ${number.trim()}`
-              : '呼叫'}
+            <Phone size={confirmOp === 'dial' ? 18 : 26} />
+            {confirmOp === 'dial' && <span>再次点击确认呼叫 {number.trim()}</span>}
           </button>
         </div>
       </div>

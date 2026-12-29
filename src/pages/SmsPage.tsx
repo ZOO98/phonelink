@@ -3,8 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowUp,
   Check,
   CheckCheck,
+  ChevronRight,
   Copy,
   Loader2,
   MessageSquarePlus,
@@ -26,6 +28,16 @@ const QUERY_STORAGE_KEY = 'phonelink:sms-query:v2';
 function resolveOutgoingStatus(m: SmsMessage): SmsSendStatus {
   if (m.type !== 2) return '';
   return m.sendStatus || 'sent';
+}
+
+function formatAvatarText(sender: string): string {
+  const clean = sender.trim();
+  if (!clean) return '#';
+  const digits = clean.replace(/\D/g, '');
+  if (digits.length >= 2 && /^[\d+\-\s()]+$/.test(clean)) {
+    return digits.slice(-2);
+  }
+  return clean.slice(0, 2).toUpperCase();
 }
 
 function formatLocalTag(m: SmsMessage): string {
@@ -696,12 +708,12 @@ export function SmsPage() {
               />
               <button
                 type="button"
-                className="btn btn--sm"
+                className="composer-send-btn"
+                aria-label={replySending ? '发送中' : '发送短信'}
                 disabled={!online || replySending || replySwitching || !canReplySend || !replyBody.trim()}
                 onClick={() => void handleReplySend()}
               >
-                <Send size={15} />
-                {replySending ? '发送中' : '发送'}
+                {replySending ? <Loader2 size={16} className="spin" /> : <ArrowUp size={18} strokeWidth={2.5} />}
               </button>
             </div>
             {replyFeedback && (
@@ -924,7 +936,7 @@ export function SmsPage() {
             return (
               <li
                 key={t.key}
-                className="feed-row feed-row--clickable"
+                className="feed-row feed-row--clickable sms-thread-row"
                 role="button"
                 tabIndex={0}
                 onClick={() => openThread(t.number, m.id)}
@@ -935,40 +947,46 @@ export function SmsPage() {
                   }
                 }}
               >
-                <div className="feed-row__top">
-                  <span className="feed-row__title">
-                    <span className="mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {t.number || '未知号码'}
-                    </span>
-                    <span className="pill">{formatLocalTag(m)}</span>
-                    {t.count > 1 && <span className="pill">{t.count}</span>}
-                  </span>
-                  <span className="feed-row__meta">
-                    {m.type === 2 && m.sendStatus === 'failed' && (
-                      <span className="pill pill--danger">发送失败</span>
-                    )}
-                    {m.type === 2 && m.sendStatus === 'sending' && (
-                      <span className="pill pill--warn">发送中…</span>
-                    )}
-                    <span className="feed-row__time">{formatRelativeTime(m.date)}</span>
-                  </span>
+                <div className="sms-avatar" aria-hidden="true">
+                  {formatAvatarText(t.number || '')}
                 </div>
-                <div className="sms-preview-row">
-                  <p className="sms-preview-clamp">
-                    {m.type === 2 ? '你：' : ''}
-                    {m.body}
-                  </p>
-                  {otp && (
-                    <button
-                      type="button"
-                      className="otp-chip"
-                      onClick={e => void handleCopy(otpKey, otp, e)}
-                      title={`复制验证码 ${otp}`}
-                    >
-                      {copiedKey === otpKey ? <Check size={12} /> : <Copy size={12} />}
-                      <span className="mono">{copiedKey === otpKey ? '已复制' : otp}</span>
-                    </button>
-                  )}
+                <div className="sms-thread-row__body">
+                  <div className="feed-row__top">
+                    <span className="feed-row__title">
+                      <span className="mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {t.number || '未知号码'}
+                      </span>
+                      <span className="pill">{formatLocalTag(m)}</span>
+                      {t.count > 1 && <span className="pill">{t.count}</span>}
+                    </span>
+                    <span className="feed-row__meta">
+                      {m.type === 2 && m.sendStatus === 'failed' && (
+                        <span className="pill pill--danger">发送失败</span>
+                      )}
+                      {m.type === 2 && m.sendStatus === 'sending' && (
+                        <span className="pill pill--warn">发送中…</span>
+                      )}
+                      <span className="feed-row__time">{formatRelativeTime(m.date)}</span>
+                      <ChevronRight size={15} className="sms-chevron" />
+                    </span>
+                  </div>
+                  <div className="sms-preview-row">
+                    <p className="sms-preview-clamp">
+                      {m.type === 2 ? '你：' : ''}
+                      {m.body}
+                    </p>
+                    {otp && (
+                      <button
+                        type="button"
+                        className="otp-chip"
+                        onClick={e => void handleCopy(otpKey, otp, e)}
+                        title={`复制验证码 ${otp}`}
+                      >
+                        {copiedKey === otpKey ? <Check size={12} /> : <Copy size={12} />}
+                        <span className="mono">{copiedKey === otpKey ? '已复制' : otp}</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </li>
             );

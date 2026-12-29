@@ -1,44 +1,80 @@
+/* ==========================================================================
+   PhoneLink — Apple iOS Human Interface Guidelines Design System
+   ========================================================================== */
+
 :root,
 :root[data-theme='dark'] {
-  --bg: #0b1120;
-  --surface: #0f172a;
-  --surface-elev: #151f33;
-  --surface-hover: rgba(148, 163, 184, 0.08);
-  --surface-active: rgba(56, 189, 248, 0.12);
-  --divider: rgba(148, 163, 184, 0.14);
-  --border: rgba(148, 163, 184, 0.2);
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-fg: #082f49;
-  --ok: #22c55e;
-  --warn: #f59e0b;
-  --danger: #ef4444;
-  --ok-soft: rgba(34, 197, 94, 0.14);
-  --warn-soft: rgba(245, 158, 11, 0.14);
-  --danger-soft: rgba(239, 68, 68, 0.14);
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-elev: #2c2c2e;
+  --surface-pressed: #3a3a3c;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-active: rgba(10, 132, 255, 0.16);
+  --nav-bg: rgba(22, 22, 24, 0.78);
+  --divider: rgba(84, 84, 88, 0.52);
+  --border: rgba(84, 84, 88, 0.44);
+  --text: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.68);
+  --text-muted: rgba(235, 235, 245, 0.54);
+  --accent: #0a84ff;
+  --accent-fg: #ffffff;
+  --ok: #30d158;
+  --warn: #ff9f0a;
+  --danger: #ff453a;
+  --ok-soft: rgba(48, 209, 88, 0.16);
+  --warn-soft: rgba(255, 159, 10, 0.16);
+  --danger-soft: rgba(255, 69, 58, 0.16);
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --segment-bg: rgba(118, 118, 128, 0.24);
+  --segment-thumb: #636366;
+  --segment-shadow: 0 2px 6px rgba(0, 0, 0, 0.36), 0 0.5px 1px rgba(0, 0, 0, 0.24);
+  --card-shadow: none;
+  --dial-key-bg: #2c2c2e;
+  --dial-key-active: #48484a;
+  --bubble-in: #262629;
+  --bubble-out: #0a84ff;
+  --bubble-out-text: #ffffff;
+  --avatar-bg: linear-gradient(145deg, #3a3a3c, #2c2c2e);
+  --avatar-fg: #f2f2f7;
+  --switch-off: rgba(120, 120, 128, 0.36);
 }
 
 :root[data-theme='light'] {
-  --bg: #f8fafc;
+  color-scheme: light;
+  --bg: #f2f2f7;
   --surface: #ffffff;
-  --surface-elev: #f1f5f9;
-  --surface-hover: rgba(15, 23, 42, 0.04);
-  --surface-active: rgba(2, 132, 199, 0.1);
-  --divider: rgba(15, 23, 42, 0.09);
-  --border: rgba(15, 23, 42, 0.15);
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --accent: #0284c7;
+  --surface-elev: #e5e5ea;
+  --surface-pressed: #d1d1d6;
+  --surface-hover: rgba(0, 0, 0, 0.035);
+  --surface-active: rgba(0, 122, 255, 0.1);
+  --nav-bg: rgba(249, 249, 249, 0.82);
+  --divider: rgba(60, 60, 67, 0.16);
+  --border: rgba(60, 60, 67, 0.13);
+  --text: #000000;
+  --text-secondary: rgba(60, 60, 67, 0.72);
+  --text-muted: rgba(60, 60, 67, 0.56);
+  --accent: #007aff;
   --accent-fg: #ffffff;
-  --ok: #16a34a;
-  --warn: #d97706;
-  --danger: #dc2626;
-  --ok-soft: rgba(22, 163, 74, 0.12);
-  --warn-soft: rgba(217, 119, 6, 0.12);
-  --danger-soft: rgba(220, 38, 38, 0.1);
-  --accent-soft: rgba(2, 132, 199, 0.1);
+  --ok: #34c759;
+  --warn: #ff9500;
+  --danger: #ff3b30;
+  --ok-soft: rgba(52, 199, 89, 0.14);
+  --warn-soft: rgba(255, 149, 0, 0.14);
+  --danger-soft: rgba(255, 59, 48, 0.12);
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --segment-bg: rgba(118, 118, 128, 0.12);
+  --segment-thumb: #ffffff;
+  --segment-shadow: 0 2px 6px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --dial-key-bg: #e5e5ea;
+  --dial-key-active: #c7c7cc;
+  --bubble-in: #e9e9eb;
+  --bubble-out: #007aff;
+  --bubble-out-text: #ffffff;
+  --avatar-bg: linear-gradient(145deg, #aeaeb2, #8e8e93);
+  --avatar-fg: #ffffff;
+  --switch-off: rgba(120, 120, 128, 0.22);
 }
 
 * {
@@ -50,12 +86,17 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
-  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC',
+    'Hiragino Sans GB', 'Helvetica Neue', 'Noto Sans SC', sans-serif;
+  line-height: 1.45;
   overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -72,7 +113,7 @@ textarea {
 }
 
 .mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -89,12 +130,13 @@ textarea {
   animation: phonelink-spin 0.9s linear infinite;
 }
 
+/* Switch progress card */
 .switch-progress {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 13px;
@@ -131,7 +173,7 @@ textarea {
 }
 
 .switch-progress__track {
-  height: 5px;
+  height: 4px;
   border-radius: 999px;
   background: var(--divider);
   overflow: hidden;
@@ -141,9 +183,10 @@ textarea {
   height: 100%;
   border-radius: 999px;
   background: var(--accent);
-  transition: width 0.5s ease;
+  transition: width 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
+/* Signal bars */
 .signal-bars {
   display: inline-flex;
   align-items: flex-end;
@@ -169,20 +212,23 @@ textarea {
   margin: 0;
 }
 
+/* App Shell */
 .app-shell {
   min-height: 100dvh;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  max-width: 760px;
-  margin: 0 auto;
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
+  overflow-x: clip;
 }
 
 @media (min-width: 768px) {
   .app-shell {
-    border-left: 1px solid var(--divider);
-    border-right: 1px solid var(--divider);
+    border-left: 0.5px solid var(--divider);
+    border-right: 0.5px solid var(--divider);
   }
 }
 
@@ -191,9 +237,13 @@ textarea {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
-/* Single unified page header */
+/* ==========================================================================
+   iOS Frosted Navigation Bar
+   ========================================================================== */
 .page-header {
   position: sticky;
   top: 0;
@@ -202,48 +252,115 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 52px;
   padding: 8px 16px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--divider);
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--divider);
 }
 
 .page-header__left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.subpage .page-header__left {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .page-header__title {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .page-header__actions {
   display: flex;
   align-items: center;
   gap: 4px;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
-/* Compact multi-host switcher bar */
+.page-header__actions .icon-btn {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   iOS Segmented Control (Multi-Host Switcher)
+   ========================================================================== */
 .host-strip {
-  padding: 8px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--divider);
+  padding: 10px 16px 6px;
+  background: var(--bg);
 }
 
-/* Collapsible search/filter bar */
+.ios-segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 2.5px;
+  border-radius: 10px;
+  background: var(--segment-bg);
+}
+
+.ios-segmented__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ios-segmented__btn--active {
+  background: var(--segment-thumb);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--segment-shadow);
+}
+
+.ios-segmented__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Collapsible iOS Search & Filter Drawer */
 .search-drawer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--divider);
+  gap: 10px;
+  padding: 8px 16px 12px;
+  background: var(--bg);
 }
 
 .filter-summary {
@@ -251,28 +368,46 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 16px;
+  margin: 6px 16px 2px;
+  padding: 7px 12px;
+  border-radius: 10px;
   background: var(--accent-soft);
-  border-bottom: 1px solid var(--divider);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--accent);
 }
 
-/* Native edge-to-edge feed list */
+/* ==========================================================================
+   iOS Inset Grouped Feed Lists (Messages & Calls)
+   ========================================================================== */
 .feed-list {
   list-style: none;
-  margin: 0;
+  margin: 8px 16px 12px;
   padding: 0;
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
 }
 
 .feed-row {
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--divider);
-  background: var(--surface);
+  position: relative;
+  padding: 12px 14px;
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   transition: background-color 0.12s ease;
+}
+
+.feed-row + .feed-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 0.5px;
+  background: var(--divider);
 }
 
 .feed-row--clickable {
@@ -285,6 +420,47 @@ textarea {
 
 .feed-row--clickable:active {
   background: var(--surface-active);
+}
+
+/* iOS Messages conversation row with avatar */
+.sms-thread-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 14px;
+}
+
+.sms-thread-row + .sms-thread-row::before {
+  left: 68px;
+}
+
+.sms-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.sms-thread-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sms-chevron {
+  color: var(--text-muted);
+  opacity: 0.65;
+  flex-shrink: 0;
 }
 
 .feed-row__top {
@@ -300,19 +476,20 @@ textarea {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .feed-row__meta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .feed-row__time {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   white-space: nowrap;
   flex-shrink: 0;
@@ -336,7 +513,7 @@ textarea {
   text-overflow: ellipsis;
   color: var(--text-muted);
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.4;
   word-break: break-word;
 }
 
@@ -347,42 +524,60 @@ textarea {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--accent);
+  border: none;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  transition: opacity 0.12s ease, transform 0.1s ease;
 }
 
-/* Native settings/grouped list */
+.otp-chip:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   iOS Settings Inset Grouped Lists
+   ========================================================================== */
 .group-header {
-  padding: 18px 16px 6px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 20px 28px 7px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .settings-group {
+  margin: 0 16px;
   background: var(--surface);
-  border-top: 1px solid var(--divider);
-  border-bottom: 1px solid var(--divider);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
 }
 
 .settings-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--divider);
+  padding: 12px 16px;
+  min-height: 48px;
+  transition: background-color 0.12s ease;
 }
 
-.settings-row:last-child {
-  border-bottom: none;
+.settings-row + .settings-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 0.5px;
+  background: var(--divider);
 }
 
 .settings-row--clickable {
@@ -391,6 +586,10 @@ textarea {
 
 .settings-row--clickable:hover {
   background: var(--surface-hover);
+}
+
+.settings-row--clickable:active {
+  background: var(--surface-active);
 }
 
 .settings-row__main {
@@ -402,27 +601,29 @@ textarea {
 }
 
 .settings-row__label {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .settings-row__sub {
   font-size: 12.5px;
   color: var(--text-muted);
+  line-height: 1.35;
 }
 
-/* Toggle switch */
+/* Authentic iOS UISwitch */
 .switch {
   position: relative;
-  width: 44px;
-  height: 26px;
+  width: 51px;
+  height: 31px;
   border-radius: 999px;
   border: none;
-  background: var(--border);
+  background: var(--switch-off);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: background-color 0.16s ease;
+  transition: background-color 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .switch--on {
@@ -431,20 +632,23 @@ textarea {
 
 .switch__thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   background: #ffffff;
-  transition: transform 0.16s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .switch--on .switch__thumb {
-  transform: translateX(18px);
+  transform: translateX(20px);
 }
 
-/* Buttons & inputs */
+/* ==========================================================================
+   Buttons, Inputs & Pills (iOS HIG)
+   ========================================================================== */
 .row {
   display: flex;
   align-items: center;
@@ -457,34 +661,41 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  border: 1px solid transparent;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: none;
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
   cursor: pointer;
+  transition: opacity 0.14s ease, transform 0.1s ease, background-color 0.14s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+  opacity: 0.88;
 }
 
 .btn:disabled {
-  opacity: 0.42;
+  opacity: 0.38;
   cursor: not-allowed;
 }
 
 .btn--full {
   width: 100%;
+  min-height: 48px;
 }
 
 .btn--sm {
-  padding: 6px 11px;
-  font-size: 12.5px;
-  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 999px;
 }
 
 .btn--ghost {
-  background: transparent;
-  border-color: var(--border);
+  background: var(--segment-bg);
   color: var(--text);
 }
 
@@ -504,8 +715,8 @@ textarea {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border-radius: 999px;
   border: none;
@@ -515,10 +726,15 @@ textarea {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.1s ease;
 }
 
 .icon-btn:hover {
   background: var(--surface-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
 }
 
 .icon-btn--active {
@@ -527,8 +743,8 @@ textarea {
 }
 
 .icon-btn--sm {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
 }
 
 .field {
@@ -539,39 +755,52 @@ textarea {
 
 .field label {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
+  padding-left: 2px;
 }
 
 .input,
 .textarea,
 .select {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-elev);
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 0.5px solid var(--border);
+  background: var(--surface);
   color: var(--text);
+  font-size: 15px;
   outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-drawer .input {
+  border: none;
+  background: var(--segment-bg);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14.5px;
 }
 
 .input:focus,
 .textarea:focus,
 .select:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Compact pills & dots */
+/* Compact iOS Status Pills & Dots */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  background: var(--surface-elev);
-  color: var(--text-muted);
+  white-space: nowrap;
+  background: var(--segment-bg);
+  color: var(--text-secondary);
 }
 
 .pill--ok {
@@ -610,15 +839,15 @@ textarea {
   background: var(--danger);
 }
 
-/* Active call bar & alerts */
+/* Active Call Bar & iOS Notification Banners */
 .active-call-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 9px 16px;
-  background: var(--ok-soft);
-  border-bottom: 1px solid var(--ok);
+  background: var(--ok);
+  color: #ffffff;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -627,6 +856,8 @@ textarea {
 .alert-stack {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  padding: 8px 14px 0;
 }
 
 .alert-banner {
@@ -634,18 +865,22 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--divider);
-  background: var(--surface-elev);
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   cursor: pointer;
 }
 
 .alert-banner--incoming_call {
   background: var(--ok-soft);
+  border-color: var(--ok);
 }
 
 .alert-banner--host_offline {
   background: var(--danger-soft);
+  border-color: var(--danger);
 }
 
 .alert-banner__title {
@@ -653,32 +888,33 @@ textarea {
   font-weight: 600;
 }
 
-/* Native Dialer layout */
+/* ==========================================================================
+   Apple iPhone Phone App — Dialer & Circular Keypad
+   ========================================================================== */
 .dialer-wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 12px 16px 16px;
-  gap: 14px;
+  padding: 8px 20px 18px;
+  gap: 12px;
 }
 
 .sim-bar {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
 }
 
-.sim-select {
+.sim-bar .field {
   width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--divider);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 500;
-  outline: none;
+  align-items: center;
+}
+
+.sim-bar .chip-strip {
+  justify-content: center;
+  max-width: 100%;
 }
 
 .dial-display {
@@ -686,8 +922,9 @@ textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 8px 4px;
+  padding: 8px 4px 2px;
   gap: 6px;
+  min-height: 62px;
 }
 
 .dial-display__input {
@@ -695,135 +932,182 @@ textarea {
   border: none;
   background: transparent;
   color: var(--text);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-align: center;
   outline: none;
 }
 
 .dial-display__input::placeholder {
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 400;
 }
 
 .dialpad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px 14px;
-  max-width: 340px;
+  grid-template-columns: repeat(3, 74px);
+  justify-content: center;
+  gap: 14px 24px;
   width: 100%;
   margin: 0 auto;
 }
 
 .dialpad__key {
-  height: 60px;
-  border-radius: 16px;
-  border: 1px solid var(--divider);
-  background: var(--surface);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: none;
+  background: var(--dial-key-bg);
+  color: var(--text);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.1s ease, transform 0.08s ease;
+  transition: background-color 0.12s ease, transform 0.08s ease;
 }
 
 .dialpad__key:active {
-  background: var(--surface-active);
-  transform: scale(0.96);
+  background: var(--dial-key-active);
+  transform: scale(0.94);
 }
 
 .dialpad__num {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .dialpad__sub {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-top: 1px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  margin-top: 2px;
 }
 
 .dial-cta {
-  max-width: 340px;
   width: 100%;
-  margin: 4px auto 0;
+  margin: 6px auto 0;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  align-items: center;
 }
 
 .dial-cta__btn {
-  height: 52px;
+  width: 68px;
+  height: 68px;
+  padding: 0;
   border-radius: 999px;
-  font-size: 16px;
+  box-shadow: 0 6px 20px rgba(48, 209, 88, 0.3);
+  transition: width 0.2s ease, padding 0.2s ease, transform 0.1s ease, background-color 0.16s ease;
 }
 
-/* Active / ringing call stage */
+.dial-cta__btn:disabled {
+  box-shadow: none;
+}
+
+.dial-cta__btn--confirm {
+  width: auto;
+  min-width: 240px;
+  max-width: 100%;
+  height: 52px;
+  padding: 0 22px;
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgba(255, 159, 10, 0.28);
+}
+
+@media (max-height: 720px), (max-width: 360px) {
+  .dialpad {
+    grid-template-columns: repeat(3, 66px);
+    gap: 11px 20px;
+  }
+
+  .dialpad__key {
+    width: 66px;
+    height: 66px;
+  }
+
+  .dialpad__num {
+    font-size: 26px;
+  }
+
+  .dial-cta__btn {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+/* Active / Ringing Call Stage */
 .call-stage {
-  padding: 28px 16px 20px;
+  margin: 10px 16px 4px;
+  padding: 24px 18px 20px;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: 10px;
   background: var(--surface);
-  border-bottom: 1px solid var(--divider);
+  border: 0.5px solid var(--border);
+  box-shadow: var(--card-shadow);
 }
 
 .call-stage__number {
   font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .call-stage__actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
 /* Diagnostics */
 .diagnostics-panel {
-  border-top: 1px solid var(--divider);
-  padding: 10px 16px;
-  font-size: 12.5px;
+  padding: 12px 16px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .diagnostics-panel summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .diagnostics-box {
-  margin-top: 8px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .diagnostics-box meter {
   width: 110px;
-  height: 9px;
+  height: 8px;
   vertical-align: middle;
   margin-left: 6px;
 }
 
-/* Modals / Bottom sheets */
+/* ==========================================================================
+   iOS Bottom Sheet / Modal
+   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(2, 6, 23, 0.68);
-  backdrop-filter: blur(3px);
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -833,14 +1117,14 @@ textarea {
 
 .modal-sheet {
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   max-height: 88dvh;
   background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-radius: 18px 18px 0 0;
+  border-radius: 20px 20px 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.28);
 }
 
 @media (min-width: 640px) {
@@ -850,8 +1134,8 @@ textarea {
   }
 
   .modal-sheet {
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 0.5px solid var(--border);
     max-height: 84dvh;
   }
 }
@@ -861,13 +1145,12 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--divider);
-  background: var(--bg);
+  padding: 14px 18px;
+  border-bottom: 0.5px solid var(--divider);
 }
 
 .modal-sheet__body {
-  padding: 16px;
+  padding: 16px 18px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
@@ -877,59 +1160,91 @@ textarea {
   gap: 14px;
 }
 
-.sms-focus-card {
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--surface-elev);
-}
-
-.list-item__body {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
-.thread-list {
+/* ==========================================================================
+   iMessage Bubbles & Composer
+   ========================================================================== */
+.chat-stream {
+  flex: 1;
+  padding: 14px 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-height: 220px;
+  gap: 10px;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch;
-  padding: 2px;
 }
 
 .bubble {
-  max-width: 86%;
-  padding: 9px 12px;
-  border-radius: 14px;
-  font-size: 13.5px;
-  line-height: 1.45;
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.42;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .bubble--in {
   align-self: flex-start;
-  background: var(--surface-elev);
+  background: var(--bubble-in);
+  color: var(--text);
+  border-bottom-left-radius: 5px;
 }
 
 .bubble--out {
   align-self: flex-end;
-  background: var(--accent-soft);
+  background: var(--bubble-out);
+  color: var(--bubble-out-text);
+  border-bottom-right-radius: 5px;
+}
+
+.bubble--out .bubble__meta,
+.bubble--out .bubble__status--sent {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.bubble--out .bubble__status--delivered {
+  color: #d1fae5;
+}
+
+.bubble--out .bubble__status--sending {
+  color: #fef3c7;
+}
+
+.bubble--out .bubble__copy {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.bubble--out .otp-chip {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
 }
 
 .bubble--failed {
   background: var(--danger-soft);
+  color: var(--text);
   border: 1px solid var(--danger);
 }
 
+.bubble--failed .bubble__meta,
+.bubble--failed .bubble__copy {
+  color: var(--text-muted);
+}
+
 .bubble--current {
-  outline: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.bubble__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble__footer {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .bubble__meta {
@@ -964,10 +1279,25 @@ textarea {
   color: var(--danger);
 }
 
+.bubble__copy {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.otp-chip--sm {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
 .bubble__failure {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--divider);
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 0.5px solid var(--divider);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1003,19 +1333,64 @@ textarea {
   cursor: not-allowed;
 }
 
-.reply-box {
+.chat-composer {
+  position: sticky;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--divider);
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--divider);
+}
+
+.chat-composer__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-composer__input {
+  flex: 1;
+  min-height: 38px;
+  max-height: 120px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  resize: none;
+  font-size: 15px;
+}
+
+.composer-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.14s ease;
+}
+
+.composer-send-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.composer-send-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
 }
 
 .empty-state {
-  padding: 48px 16px;
+  padding: 56px 20px;
   text-align: center;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .load-more {
@@ -1024,15 +1399,19 @@ textarea {
   justify-content: center;
 }
 
-/* Bottom Navigation */
+/* ==========================================================================
+   iOS Frosted Bottom Tab Bar
+   ========================================================================== */
 .bottom-nav {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 30;
-  background: var(--bg);
-  border-top: 1px solid var(--divider);
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--divider);
   display: flex;
   justify-content: center;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -1040,7 +1419,7 @@ textarea {
 
 .bottom-nav__inner {
   width: 100%;
-  max-width: 760px;
+  max-width: 720px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -1051,28 +1430,42 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 8px 4px;
-  font-size: 11px;
-  font-weight: 600;
+  padding: 7px 4px 6px;
+  font-size: 10.5px;
+  font-weight: 500;
   color: var(--text-muted);
+  transition: color 0.14s ease, transform 0.1s ease;
+}
+
+.nav-link:active {
+  transform: scale(0.94);
 }
 
 .nav-link--active {
   color: var(--accent);
+  font-weight: 600;
 }
 
-/* Login screen */
+/* ==========================================================================
+   iOS Login Screen
+   ========================================================================== */
 .login-wrap {
   min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  background: var(--bg);
 }
 
 .login-card {
   width: 100%;
-  max-width: 360px;
+  max-width: 370px;
+  padding: 28px 24px 24px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1082,30 +1475,32 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
 .login-brand__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #34c759, #007aff);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 122, 255, 0.26);
 }
 
 .login-brand__title {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .warn-callout {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
   background: var(--warn-soft);
   color: var(--text);
   font-size: 12.5px;
@@ -1114,12 +1509,17 @@ textarea {
   gap: 8px;
 }
 
-/* Custom chip selector replacing native <select> */
+/* ==========================================================================
+   SIM / Profile Chips (Compact iOS Capsules)
+   ========================================================================== */
 .chip-strip {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 2px 0;
 }
@@ -1133,26 +1533,27 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .sim-chip--selected {
-  border-color: var(--accent);
+  border-color: transparent;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
 }
 
 .sim-chip--inactive {
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .sim-chip__label {
@@ -1178,67 +1579,4 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.chat-stream {
-  flex: 1;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow-y: auto;
-}
-
-.bubble__text {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.bubble__footer {
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.bubble__copy {
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 2px 4px;
-  cursor: pointer;
-}
-
-.otp-chip--sm {
-  padding: 2px 8px;
-  font-size: 11px;
-}
-
-.chat-composer {
-  position: sticky;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  border-top: 1px solid var(--divider);
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.chat-composer__row {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.chat-composer__input {
-  flex: 1;
-  min-height: 40px;
-  max-height: 120px;
-  padding: 9px 12px;
-  resize: none;
 }
