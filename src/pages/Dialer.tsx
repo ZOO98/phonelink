@@ -237,6 +237,7 @@ export function Dialer() {
             onSwitchingChange={setSwitchingProfile}
             actionLabel="拨号"
             compact
+            copyNumberOnClick
           />
           {activeHost?.error && <p className="muted" style={{ color: 'var(--danger)' }}>{activeHost.error}</p>}
         </div>

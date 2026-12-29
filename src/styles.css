@@ -1552,6 +1552,22 @@ textarea {
   font-weight: 600;
 }
 
+.sim-chip--copied {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.sim-chip__copy-icon {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.72;
+  margin-left: 1px;
+}
+
+.sim-chip--copied .sim-chip__copy-icon {
+  opacity: 1;
+}
+
 .sim-chip--inactive {
   opacity: 0.65;
 }

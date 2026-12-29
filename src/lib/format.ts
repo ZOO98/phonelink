@@ -60,6 +60,45 @@ export function extractVerificationCode(body: string): string | null {
   return null;
 }
 
+// Official ITU-T E.164 1-digit and 2-digit country calling codes (prefix-free with 3-digit codes)
+const E164_1_DIGIT = new Set(['1', '7']);
+const E164_2_DIGIT = new Set([
+  '20', '27', '30', '31', '32', '33', '34', '36', '39',
+  '40', '41', '43', '44', '45', '46', '47', '48', '49',
+  '51', '52', '53', '54', '55', '56', '57', '58',
+  '60', '61', '62', '63', '64', '65', '66',
+  '81', '82', '84', '86',
+  '90', '91', '92', '93', '94', '95', '98',
+]);
+
+/**
+ * Strip the leading international country calling code (e.g. +852, +1, +86)
+ * and formatting characters so only the local phone number remains.
+ */
+export function stripCountryCode(raw: string): string {
+  if (!raw) return '';
+  let compact = raw.trim().replace(/[\s\-().]/g, '');
+  if (!compact) return '';
+  if (compact.startsWith('00')) {
+    compact = `+${compact.slice(2)}`;
+  }
+  if (compact.startsWith('+')) {
+    const digits = compact.slice(1).replace(/\D/g, '');
+    if (!digits) return '';
+    if (E164_1_DIGIT.has(digits.slice(0, 1))) {
+      return digits.slice(1);
+    }
+    if (digits.length > 2 && E164_2_DIGIT.has(digits.slice(0, 2))) {
+      return digits.slice(2);
+    }
+    if (digits.length > 3) {
+      return digits.slice(3);
+    }
+    return digits;
+  }
+  return compact.replace(/\D/g, '') || compact;
+}
+
 export async function copyText(text: string): Promise<boolean> {
   if (!text) return false;
   try {
@@ -73,10 +112,14 @@ export async function copyText(text: string): Promise<boolean> {
   try {
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
+    ta.setSelectionRange(0, text.length);
     const ok = document.execCommand('copy');
     document.body.removeChild(ta);
     return ok;

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { RefreshCw, ShieldAlert, Wifi } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, RefreshCw, ShieldAlert, Wifi } from 'lucide-react';
+import { copyText, stripCountryCode } from '../lib/format';
 import type { NumberProfile, SwitchCapability, SwitchProfileResult } from '../lib/types';
 
 const SWITCH_STAGES: Array<{ atSec: number; pct: number; label: string }> = [
@@ -177,6 +178,7 @@ interface ProfilePickerProps {
   actionLabel: string;
   placeholderOption?: string;
   compact?: boolean;
+  copyNumberOnClick?: boolean;
 }
 
 export function ProfilePicker({
@@ -192,10 +194,32 @@ export function ProfilePicker({
   actionLabel,
   placeholderOption,
   compact = false,
+  copyNumberOnClick = false,
 }: ProfilePickerProps) {
   const [confirmingSwitch, setConfirmingSwitch] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [switchFeedback, setSwitchFeedback] = useState<{ tone: 'ok' | 'warn' | 'danger' | 'neutral'; text: string } | null>(null);
+  const [copiedProfileId, setCopiedProfileId] = useState('');
+  const [copiedNumber, setCopiedNumber] = useState('');
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+  }, []);
+
+  const handleCopyLocalNumber = async (profileId: string, rawNumber: string) => {
+    const localNum = stripCountryCode(rawNumber);
+    if (!localNum) return;
+    if (await copyText(localNum)) {
+      setCopiedProfileId(profileId);
+      setCopiedNumber(localNum);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedProfileId('');
+        setCopiedNumber('');
+      }, 1800);
+    }
+  };
 
   const selected = profiles.find(p => p.id === selectedId) ?? null;
 
@@ -241,6 +265,8 @@ export function ProfilePicker({
         <div className="chip-strip" role="radiogroup" aria-label={label || '选择本机号码'}>
           {profiles.map(p => {
             const isSelected = p.id === selectedId;
+            const isCopied = copyNumberOnClick && copiedProfileId === p.id;
+            const localNum = p.phoneNumber ? stripCountryCode(p.phoneNumber) : '';
             return (
               <button
                 key={p.id}
@@ -248,16 +274,29 @@ export function ProfilePicker({
                 role="radio"
                 aria-checked={isSelected}
                 disabled={switching}
-                className={`sim-chip ${isSelected ? 'sim-chip--selected' : ''} ${!p.active ? 'sim-chip--inactive' : ''}`}
+                title={copyNumberOnClick && localNum ? `点击复制号码（不含区号）：${localNum}` : undefined}
+                className={`sim-chip ${isSelected ? 'sim-chip--selected' : ''} ${!p.active ? 'sim-chip--inactive' : ''} ${isCopied ? 'sim-chip--copied' : ''}`}
                 onClick={() => {
                   setConfirmingSwitch(false);
                   setSwitchFeedback(null);
                   onChange(p.id);
+                  if (copyNumberOnClick && p.phoneNumber) {
+                    void handleCopyLocalNumber(p.id, p.phoneNumber);
+                  }
                 }}
               >
                 <span className={`dot ${p.active ? (isProfileServiceReady(p) ? 'dot--ok' : 'dot--warn') : ''}`} />
                 <span className="sim-chip__label">{p.label}</span>
-                {p.phoneNumber && <span className="sim-chip__num mono">{p.phoneNumber}</span>}
+                {p.phoneNumber && (
+                  <span className="sim-chip__num mono">
+                    {isCopied ? `已复制 ${copiedNumber}` : p.phoneNumber}
+                  </span>
+                )}
+                {copyNumberOnClick && p.phoneNumber && (
+                  <span className="sim-chip__copy-icon" aria-hidden="true">
+                    {isCopied ? <Check size={12} /> : <Copy size={12} />}
+                  </span>
+                )}
               </button>
             );
           })}
