@@ -190,4 +190,6 @@ PhoneLink 只做双向短信和真人双向通话，不做通知转发、邮件�
 
 在其他机型上跑通后，欢迎[提交兼容性反馈](https://github.com/shellus/phonelink/issues)，附上机型、Android / ROM 版本，以及收发短信、双向人声与切卡各自的测试结果；提交前请移除手机号、短信正文、卡片标识与令牌。
 
-PhoneLink 原创代码采用 [MIT 许可证](LICENSE)。随仓库分发的 Gradle Wrapper 采用 [Apache-2.0](LICENSES/Apache-2.0.txt)，其他依赖各自遵循上游许可证。
+PhoneLink 上游原创代码（`shellus/phonelink`）沿用 [MIT 许可证](LICENSE)。随仓库分发的 Gradle Wrapper 采用 [Apache-2.0](LICENSES/Apache-2.0.txt)，其他依赖各自遵循上游许可证。
+
+本仓库（`ZOO98/phonelink`）中由 ZOO98 独立新增及修改的部分采用正版 **[MIT + No Capture License (MITNC-1.1)](https://github.com/the-shop/mitnc)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`），详见 [LICENSE-MITNC](./LICENSE-MITNC)。
